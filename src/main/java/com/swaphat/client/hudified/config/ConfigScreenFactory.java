@@ -8,6 +8,7 @@ import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import me.shedaniel.clothconfig2.gui.entries.SubCategoryListEntry;
 import me.shedaniel.clothconfig2.impl.builders.SubCategoryBuilder;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.components.Button;
@@ -778,10 +779,10 @@ public class ConfigScreenFactory {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor guiGraphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean isHovered, float delta) {
+        public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x, int entryWidth, int entryHeight, boolean isHovered) {
             this.button.setX(x + entryWidth / 2 - this.button.getWidth() / 2);
             this.button.setY(y);
-            this.button.extractRenderState(guiGraphics);
+            this.button.extractRenderState(graphics);
         }
 
         @Override
@@ -792,6 +793,11 @@ public class ConfigScreenFactory {
         @Override
         public List<? extends NarratableEntry> narratables() {
             return Collections.singletonList(this.button);
+        }
+
+        @Override
+        public @NonNull NarrationPriority narrationPriority(@NonNull NarrationTrigger narrationTrigger) {
+            return NarrationPriority.NONE;
         }
     }
 

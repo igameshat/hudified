@@ -23,7 +23,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=${loader_version}",
-		"minecraft": "~26.4-alpha.8",
+		"minecraft": "~26.4-pre.1",
 		"java": ">=25",
 		"fabric-api": "*",
 		"cloth-config": "*",
